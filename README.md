@@ -1,0 +1,1 @@
+# Claude Certified Architect – Foundations\n\nKnowledge base for exam prep.\n\n## Structure\n- `00-exam-guide/` — exam guide PDF and assets\n- `01-domains/` — notes per domain\n- `02-courses/` — notes per prep course\n- `03-practice/` — practice questions and flashcards\n- `04-references/` — API cheatsheet and glossary\n- `master-notes.md` — comprehensive study notes (start here)
