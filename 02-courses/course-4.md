@@ -1,1 +1,3 @@
-# Course 4 notes\n\n> Add notes as you complete this course.
+# Course 4 notes
+
+> Add notes as you complete this course.

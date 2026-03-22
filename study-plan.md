@@ -1,1 +1,17 @@
-# Study plan\n\n## Week 1\n- [ ] Read exam guide\n- [ ] Complete master-notes.md review\n\n## Week 2\n- [ ] Course 1\n- [ ] Course 2\n\n## Week 3\n- [ ] Course 3\n- [ ] Course 4\n\n## Week 4\n- [ ] Practice exam\n- [ ] Review weak domains
+# Study plan
+
+## Week 1
+- [ ] Read exam guide
+- [ ] Complete master-notes.md review
+
+## Week 2
+- [ ] Course 1
+- [ ] Course 2
+
+## Week 3
+- [ ] Course 3
+- [ ] Course 4
+
+## Week 4
+- [ ] Practice exam
+- [ ] Review weak domains

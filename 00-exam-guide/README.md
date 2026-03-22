@@ -1,1 +1,3 @@
-# Exam guide assets\n\nStore exam-guide.pdf here.
+# Exam guide assets
+
+Store exam-guide.pdf here.
