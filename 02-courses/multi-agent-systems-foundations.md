@@ -102,3 +102,35 @@ To run subagents in parallel, the coordinator must emit **multiple `Task` tool c
 For this to work, `"Task"` must be listed in the coordinator's `allowedTools`. This is a safety design: if `Task` isn't in `allowedTools`, the coordinator physically cannot spawn subagents regardless of what the prompt says. Deterministic enforcement beats prompt-level guidance.
 
 The coordinator's prompt should specify research **goals and quality criteria**, not step-by-step instructions. Over-specifying the steps creates the narrow decomposition failure — the coordinator micromanages rather than delegates. Broad goals let subagents figure out the right approach for their slice of the problem.
+
+---
+
+## Session State: Resumption and Forking
+
+When working on complex tasks, Claude Code sessions accumulate valuable state — context about a codebase, research findings, intermediate decisions. Two mechanisms let you manage that state rather than losing it.
+
+### `--resume`: Continuing a Prior Session
+
+`--resume <session-name>` restores a named session exactly where it was left. The context, history, and state are all brought back and you continue as if the session never ended. Use this when:
+
+- A session was interrupted and the prior context is still valid
+- You deliberately saved a checkpoint to return to later
+- The work is a continuation of something already in progress
+
+The key decision rule: resume when the prior context is **still valid**. If the codebase has changed significantly, or tool results from earlier in the session are now stale, starting fresh with injected summaries is usually better than resuming a session built on outdated information.
+
+### `fork_session`: Divergent Exploration from a Shared Baseline
+
+`fork_session` creates an independent branch from the current session state. Both the original and the fork start from the same point but evolve completely separately — neither affects the other.
+
+The use case: you've done substantial research or analysis and built up rich context. Now you want to explore two different approaches to a problem, but you don't want one exploration to contaminate the other, and you don't want to redo the shared foundation work twice.
+
+Think of it exactly like branching in git — you create a divergent path without losing the shared baseline. Each branch can go in a completely different direction, and you can compare the results.
+
+**When to use each:**
+
+| Situation | Approach |
+|---|---|
+| Prior context is still valid, continuing the same work | `--resume` |
+| Want to try two different approaches from a shared starting point | `fork_session` |
+| Prior tool results are stale or codebase has changed significantly | Start fresh with injected summaries |

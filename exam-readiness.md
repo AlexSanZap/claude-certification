@@ -34,8 +34,8 @@
 | Tool call interception hooks for compliance | Medium | Course 1 (pre-tool use hooks, exit code 2) | ✅ |
 | Programmatic prerequisites vs prompt-based enforcement | High | Course 1 (hooks) + Course 7 (Task tool allowedTools as deterministic gate) | ✅ |
 | Parallel subagent execution (multiple Task calls in one response) | Medium | Course 5 + Course 7 (coordinator emits multiple Task calls in single response) | ✅ |
-| Session resumption (--resume) and forking | Low | Course 1 (context management — partial) | ⚠️ |
-| fork_session for divergent exploration | Low | Course 1 (planning modes — partial) | ⚠️ |
+| Session resumption (--resume) and forking | Low | Course 7 (--resume for valid prior context, fork_session for divergent exploration) | ✅ |
+| fork_session for divergent exploration | Low | Course 7 (independent branch from shared baseline, git branching analogy) | ✅ |
 | Coordinator–subagent hub-and-spoke pattern | High | Course 5 + Course 7 (architecture, failure modes, coordinator responsibilities) | ✅ |
 | Subagent isolated context (no automatic inheritance) | High | Course 5 + Course 7 (isolation is intentional, context pollution failure mode) | ✅ |
 | Task tool + allowedTools configuration | High | Course 5 + Course 7 (Task tool SDK mechanism, allowedTools as safety gate) | ✅ |
@@ -96,7 +96,7 @@
 | Few-shot for ambiguous-case handling and format demonstration | High | Course 3 (providing examples — corner cases, output format) | ✅ |
 | tool_use + JSON schema for guaranteed structured output | High | Course 3 (tools for structured data, tool schemas) | ✅ |
 | Syntax errors eliminated by schema; semantic errors are not | High | Course 3 (tools for structured data) | ✅ |
-| False positive impact on developer trust | Medium | Course 3 (prompt evaluation — partial) | ⚠️ |
+| False positive impact on developer trust | Medium | Course 9 (trust erosion mechanism, categorical criteria fix, disable high-FP categories) | ✅ |
 | Nullable fields to prevent hallucination on missing data | High | Course 3 + Course 9 (retry pattern: absent info can't be extracted, optional fields prevent hallucination) | ✅ |
 | Retry-with-error-feedback pattern | Medium | Course 3 + Course 9 (original doc + failed extraction + specific error) | ✅ |
 | enum + "other" + detail string pattern | Medium | Course 9 (two-field pattern, "unclear" value, prevents hallucination on edge cases) | ✅ |
@@ -142,26 +142,18 @@
 | 4 | Claude Code (hooks, SDK, GitHub integration) | Domain 1 (hooks), Domain 2 (reinforced), Domain 3 (reinforced) | 🔲 Not completed |
 | 5 | Intro to Subagents | Domain 1 (coordinator-subagent pattern, isolated context, explicit context passing, parallel execution, allowedTools) | ✅ |
 | 6 | Intro to Agent Skills | Domain 3 (skills: allowed-tools depth, project vs personal scope, priority hierarchy, skills vs subagents isolation) | ✅ |
-| 7 | Multi-Agent Systems: Foundations | Domain 1 (Task tool SDK mechanism, narrow decomposition, structured handoffs, parallel execution, broad goals principle) | ✅ |
+| 7 | Multi-Agent Systems: Foundations | Domain 1 (Task tool SDK mechanism, narrow decomposition, structured handoffs, parallel execution, broad goals, session resumption, fork_session) | ✅ |
 | 8 | Multi-Agent Reliability and Errors | Domain 2 (error categories, isRetryable) + Domain 5 (error propagation, access failures, crash recovery, confidence calibration, aggregate accuracy, provenance) | ✅ |
-| 9 | Advanced Prompt Engineering and Structured Output | Domain 4 (enum pattern, retry limits, Batches API, self-review, multi-pass review, nullable fields) | ✅ |
+| 9 | Advanced Prompt Engineering and Structured Output | Domain 4 (enum pattern, retry limits, Batches API, self-review, multi-pass review, nullable fields, false positive impact) | ✅ |
 | 10 | Context Management and Escalation | Domain 5 (lost-in-middle, case facts block, context bloat, escalation triggers, anti-patterns, handoff structure) | ✅ |
 
 ---
 
 ## What to Study Before the Exam
 
-All exam guide topics are now covered by courses. Before the exam:
+All exam topics are fully covered — no ⚠️ or 📖 items remain. Pre-exam checklist:
 
-1. **Review master-notes.md** as a quick reference pass — especially the High-Frequency Exam Traps section
+1. **Review master-notes.md** — quick reference pass, especially the High-Frequency Exam Traps section
 2. **Run through all flashcards** in `03-practice/flashcards.md`
 3. **Work through practice questions** in `03-practice/practice-questions.md`
 4. **Watch the video** (held until concepts were covered first, as planned)
-
-### Remaining ⚠️ Topics (need depth, not from scratch)
-
-| Topic | Domain | What to review |
-|---|---|---|
-| Session resumption (--resume) and forking | D1 | master-notes.md section 1.7 |
-| fork_session for divergent exploration | D1 | master-notes.md section 1.7 |
-| False positive impact on developer trust | D4 | master-notes.md section 4.1 |

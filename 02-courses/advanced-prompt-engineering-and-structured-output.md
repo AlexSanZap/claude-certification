@@ -137,3 +137,25 @@ A separate session receives the summaries from all local passes and looks specif
 The integration pass should also be an independent session — it doesn't have the local passes' reasoning in context, just their findings. This keeps it from inheriting any blind spots from the local analysis and ensures it's genuinely looking at the cross-file picture rather than being anchored to the individual-file perspective.
 
 This two-level structure mirrors how good human code reviewers work: read each file carefully on its own, then step back and think about how the pieces fit together.
+
+---
+
+## False Positive Impact on Developer Trust
+
+### The Problem
+
+A false positive is when an analysis tool flags something as a problem that isn't actually a problem. In isolation, a single false positive is a minor annoyance. But when the false positive rate is high enough, it causes a systemic failure: **developers stop trusting the tool's output entirely**.
+
+The mechanism is straightforward. After encountering enough false positives, developers learn from experience that most findings aren't real. They start skimming or dismissing results rather than reading them carefully. The dangerous consequence is that when a genuine critical finding appears in the list, it gets dismissed along with all the noise. A tool that cries wolf often enough becomes worse than no tool at all — it creates false confidence that issues are being caught while actually causing real issues to be ignored.
+
+This is why false positive rate isn't just a quality metric — it directly undermines the value of accurate findings. A tool that is right 60% of the time and produces many false positives may be less useful in practice than a tool that is right 95% of the time and produces fewer findings overall, even if the high-volume tool would theoretically catch more issues.
+
+### Why "Be Conservative" Doesn't Fix It
+
+The instinct when false positives are high is to add vague instructions like "be conservative" or "only report high-confidence findings." These don't work. Vague instructions don't give the model a principled way to distinguish real issues from false positives — they just shift the overall threshold unpredictably, often suppressing genuine findings along with the noise.
+
+### The Correct Fix
+
+Use **specific categorical criteria** that precisely define what counts as a real finding for each category. Instead of "check that comments are accurate," use "flag comments only when the claimed behavior directly contradicts what the code actually does." The more precisely you define the boundary between a real finding and a non-finding, the more reliably the model can apply it.
+
+When a specific category is generating high false positives, **temporarily disable that category** while you improve its detection criteria. This prevents that category from continuing to erode trust in the valid findings from other categories while you work on it.
