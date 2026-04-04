@@ -10,7 +10,7 @@ This is a study notes repository for the **Claude Certified Architect – Founda
 
 ```
 master-notes.md           ← Primary comprehensive study reference (START HERE)
-study-plan.md            ← 4-week study schedule
+exam-readiness.md        ← Exam readiness tracker with domain coverage
 00-exam-guide/           ← Exam guide PDF and assets
 01-domains/              ← Individual domain notes (5 domains)
 02-courses/              ← Course-specific notes (4 courses)

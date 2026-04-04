@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Architect Practice Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .progress-section {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .domain-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .domain-1 { background: #e3f2fd; color: #1976d2; }
+        .domain-2 { background: #f3e5f5; color: #7b1fa2; }
+        .domain-3 { background: #e8f5e9; color: #388e3c; }
+        .domain-4 { background: #fff3e0; color: #f57c00; }
+        .domain-5 { background: #fce4ec; color: #c2185b; }
+
+        .content {
+            padding: 40px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            margin-top: 4px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .option.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option.disabled input,
+        .option.disabled label {
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+        }
+
+        .feedback.incorrect {
+            background: #ffebee;
+            border: 2px solid #f44336;
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .feedback-header.correct {
+            color: #2e7d32;
+        }
+
+        .feedback-header.incorrect {
+            color: #c62828;
+        }
+
+        .feedback-icon {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+
+        .feedback-details {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .feedback-explanation {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .button {
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .button-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .button-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .button-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .button-secondary:hover {
+            background: #5a6268;
+        }
+
+        .results {
+            text-align: center;
+        }
+
+        .results-score {
+            font-size: 72px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 30px 0;
+        }
+
+        .results-percentage {
+            font-size: 32px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .results-breakdown {
+            text-align: left;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .results-breakdown h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .domain-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .domain-result:last-child {
+            border-bottom: none;
+        }
+
+        .domain-name {
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .domain-score {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .score-good {
+            color: #4caf50;
+        }
+
+        .score-medium {
+            color: #ff9800;
+        }
+
+        .score-poor {
+            color: #f44336;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .keyboard-hint {
+            font-size: 13px;
+            color: #999;
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .question-text {
+                font-size: 16px;
+            }
+
+            .results-score {
+                font-size: 56px;
+            }
+
+            .results-percentage {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Claude Certified Architect Practice Quiz</h1>
+            <p>Advanced Set - 23 challenging exam-style questions</p>
+        </div>
+
+        <div id="progress-section" class="progress-section">
+            <div class="progress-info">
+                <span id="progress-text">Question 1 of 23</span>
+                <span id="score-text">Score: 0/0</span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar" style="width: 4.3%"></div>
+            </div>
+        </div>
+
+        <div id="quiz-content" class="content">
+            <div id="domain-badge" class="domain-badge"></div>
+            <div id="question-text" class="question-text"></div>
+            <div id="options" class="options"></div>
+            <div id="feedback" class="feedback"></div>
+            <button id="submit-btn" class="button button-primary">Submit Answer</button>
+            <button id="next-btn" class="button button-primary hidden">Next Question</button>
+            <div class="keyboard-hint">
+                Use 1-4 keys to select answers • Enter to submit • Space for next question
+            </div>
+        </div>
+
+        <div id="results-content" class="content hidden">
+            <div class="results">
+                <h2>Quiz Complete!</h2>
+                <div class="results-score" id="final-score"></div>
+                <div class="results-percentage" id="final-percentage"></div>
+                <div class="results-breakdown">
+                    <h3>Performance by Domain</h3>
+                    <div id="domain-breakdown"></div>
+                </div>
+                <button id="restart-btn" class="button button-primary">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const questions = [
+            {
+                id: 1,
+                domain: "Domain 1: Agentic Architecture",
+                domainClass: "domain-1",
+                question: "A coordinator agent is given the goal \"analyze our Q3 sales performance.\" It creates four subagents: one for revenue trends, one for regional breakdown, one for product line performance, and one for customer churn. Each subagent completes successfully and returns detailed findings. The final synthesis report is coherent and well-written, but the sales team says it missed the most important issue — a spike in refund rates that started mid-quarter. What is the most likely root cause?",
+                options: {
+                    A: "The subagents didn't have access to the refund data tools.",
+                    B: "The coordinator's task decomposition didn't include a refund or returns dimension, so no subagent was ever assigned to investigate it.",
+                    C: "The synthesis step compressed the subagent outputs too aggressively and lost the refund data.",
+                    D: "The subagents had overlapping tool access which caused them to skip redundant data sources."
+                },
+                correctAnswer: "B",
+                explanation: "This is a narrow decomposition failure. The coordinator defined four reasonable-sounding dimensions but didn't think broadly enough — refund rates are a critical sales health metric that fell outside all four scope definitions. The subagents executed perfectly on their assigned scope. The gap existed before any work began, in the coordinator's decomposition step. The fix is giving the coordinator a broader goal (\"analyze all dimensions of Q3 sales health\") rather than pre-specifying the dimensions yourself."
+            },
+            {
+                id: 2,
+                domain: "Domain 1: Agentic Architecture",
+                domainClass: "domain-1",
+                question: "Your agentic loop is running correctly but you notice that on some runs, Claude returns a response with `stop_reason: \"max_tokens\"` partway through a tool-use sequence. Your current code only checks for `\"end_turn\"` to exit the loop and `\"tool_use\"` to continue. What is the risk of your current implementation?",
+                options: {
+                    A: "The loop will throw an exception because \"max_tokens\" is not a handled case, crashing the agent.",
+                    B: "The loop will continue indefinitely because neither exit nor tool condition is met, consuming tokens until an external timeout.",
+                    C: "The loop will silently treat the truncated response as a completion and return a potentially incomplete result to the user.",
+                    D: "Claude will automatically retry the response at a lower token count before returning to your code."
+                },
+                correctAnswer: "C",
+                explanation: "If your loop only checks for \"end_turn\" to exit and \"tool_use\" to continue, a \"max_tokens\" response falls through both conditions. Depending on implementation, this could cause silent fallthrough to whatever default behavior exists — often returning the partial response as if it were complete. This is a subtle but serious bug because the output looks valid. Option A assumes an exception is thrown, which depends entirely on your code structure. Option B would require an infinite loop as the default, which is unlikely. Option D is incorrect — Claude does not self-retry."
+            },
+            {
+                id: 3,
+                domain: "Domain 1: Agentic Architecture",
+                domainClass: "domain-1",
+                question: "You are designing a multi-agent research system. The coordinator prompt currently reads: \"Break this research topic into subtasks, assign each to a subagent, and collect results.\" A senior engineer suggests changing it to: \"Research this topic thoroughly, ensuring comprehensive coverage across all relevant dimensions, using subagents where appropriate.\" What is the benefit of the second prompt?",
+                options: {
+                    A: "It reduces token usage by giving Claude fewer instructions to process.",
+                    B: "It allows the coordinator to adapt its decomposition based on what it discovers, rather than committing to a fixed structure upfront.",
+                    C: "It makes the coordinator's behavior more predictable and easier to test.",
+                    D: "It prevents the coordinator from spawning too many subagents and hitting rate limits."
+                },
+                correctAnswer: "B",
+                explanation: "The second prompt gives the coordinator a goal and quality criteria rather than a procedural instruction. This enables dynamic adaptive decomposition — the coordinator can discover that a topic has unexpected dimensions and create subagents for those, rather than being locked into whatever structure it assumed at the start. Option A is incorrect — the second prompt is actually slightly longer. Option C is wrong — goal-driven prompts are less predictable, not more, which is a deliberate trade-off for better coverage. Option D is not a concern addressed by this change."
+            },
+            {
+                id: 4,
+                domain: "Domain 1: Agentic Architecture",
+                domainClass: "domain-1",
+                question: "A `PostToolUse` hook is configured to normalize all timestamps returned by database tools from Unix epoch format to ISO 8601. During testing, you notice the hook is working correctly on read operations but the normalized timestamps are not appearing in the final output. Instead, the raw Unix timestamps show up. What is the most likely cause?",
+                options: {
+                    A: "The hook is modifying the data after Claude has already processed the raw value, so Claude's reasoning already used the unconverted timestamp.",
+                    B: "The hook's exit code is set to 2, which is blocking the tool result from reaching Claude.",
+                    C: "`PostToolUse` hooks only affect tool results in the first turn of a conversation.",
+                    D: "The normalization script has a bug — it is converting correctly but writing to a log file instead of stdout."
+                },
+                correctAnswer: "A",
+                explanation: "A `PostToolUse` hook intercepts the tool result before the model processes it — but \"before\" means before the next model call, not before the current reasoning. If Claude's response was already generated using the raw tool output, the hook's normalization affects what gets stored in history for subsequent turns, not the current response. The key timing detail: the hook runs after tool execution, before the result is fed back into the next API call. Option B is wrong — exit code 2 is only for pre-tool-use hooks and blocks execution, not normalization. Option C is false. Option D is possible but would mean the hook isn't running at all, which contradicts \"working correctly on read operations.\""
+            },
+            {
+                id: 5,
+                domain: "Domain 1: Agentic Architecture",
+                domainClass: "domain-1",
+                question: "Your compliance team requires that every call to `process_payment` must be preceded by a successful call to `verify_identity`. You implement this as a system prompt instruction: \"Always call verify_identity before process_payment.\" In production, the rule is violated in approximately 3% of cases. Your team proposes four solutions. Which one actually solves the problem?",
+                options: {
+                    A: "Rewrite the system prompt with stronger language: \"You MUST ALWAYS call verify_identity first. This is non-negotiable.\"",
+                    B: "Add a few-shot example showing the correct call sequence in the system prompt.",
+                    C: "Implement a pre-tool-use hook that checks whether `verify_identity` was called successfully in the current session before allowing `process_payment` to execute.",
+                    D: "Reduce the agent's toolset to only `verify_identity` until it has been called, then dynamically add `process_payment` to the allowed tools."
+                },
+                correctAnswer: "C",
+                explanation: "A pre-tool-use hook provides deterministic enforcement — `process_payment` physically cannot execute unless the condition is satisfied, regardless of what the model decided. This drops the failure rate from 3% to 0%. Option A strengthens a prompt instruction, which is still probabilistic — emphatic language does not eliminate the non-zero failure rate. Option B improves consistency but is still probabilistic. Option D is a creative approach but dynamically modifying tool availability mid-session is not a standard supported pattern and introduces complexity without the deterministic guarantee of a hook."
+            },
+            {
+                id: 6,
+                domain: "Domain 2: Tool Design & MCP",
+                domainClass: "domain-2",
+                question: "An agent has two tools: `search_knowledge_base` and `search_documentation`. Both descriptions say \"searches for relevant information.\" The agent consistently calls `search_knowledge_base` for queries that should go to `search_documentation`. You rewrite the descriptions to be more specific and distinct. After deploying the change, misrouting drops from 40% to 8%. Which action would most effectively reduce misrouting further?",
+                options: {
+                    A: "Switch to `tool_choice: \"any\"` to force the agent to always call a tool.",
+                    B: "Add explicit \"do not use this tool when...\" boundaries to each description, specifying the cases where the other tool should be used instead.",
+                    C: "Reduce the total number of tools in the agent's toolset.",
+                    D: "Add the correct tool name directly into the user's message before sending it to the agent."
+                },
+                correctAnswer: "B",
+                explanation: "The improvement from 40% to 8% confirms that description quality drives selection. The remaining 8% likely represents ambiguous cases where both descriptions seem applicable. The most targeted fix is adding negative boundaries — explicitly stating when NOT to use each tool — which directly addresses the ambiguous overlap cases. Option A forces tool use but doesn't help Claude pick the right one. Option C would only help if there were irrelevant tools causing noise — here the problem is specifically between two tools whose scopes overlap. Option D is a workaround, not a fix to the underlying routing problem."
+            },
+            {
+                id: 7,
+                domain: "Domain 2: Tool Design & MCP",
+                domainClass: "domain-2",
+                question: "You are building an MCP server for your team's internal ticket system. A colleague suggests using `isError: false` with an empty content array when the ticket query returns no results, reasoning that \"no results is a valid outcome, not an error.\" Another colleague argues this is wrong. Who is correct and why?",
+                options: {
+                    A: "The first colleague is correct — returning no results is a success state and should not set `isError: true`.",
+                    B: "The second colleague is correct — empty results should always use `isError: true` so the coordinator knows to retry.",
+                    C: "The first colleague is correct, but the response should include a clear signal distinguishing \"no matches found\" from an empty response caused by a failed query.",
+                    D: "Both are wrong — MCP servers should always return at least one result, even a placeholder."
+                },
+                correctAnswer: "C",
+                explanation: "The first colleague's instinct is right — a successful query that finds nothing is not an error, and setting `isError: true` would be misleading. However, returning a bare empty array creates a different problem: the coordinator cannot distinguish between \"I queried successfully and found nothing\" and \"my query failed silently.\" The correct pattern is `isError: false` with a response that explicitly states no results were found — for example, including a message field like \"No tickets matched the query\". This preserves the semantic distinction the exam specifically tests: access failure vs. valid empty result."
+            },
+            {
+                id: 8,
+                domain: "Domain 2: Tool Design & MCP",
+                domainClass: "domain-2",
+                question: "Your agent currently uses `tool_choice: \"auto\"` and works correctly most of the time. However, in some sessions it returns a conversational text response instead of calling the extraction tool, causing downstream processing to fail. You want to fix this with minimal changes. What is the correct solution?",
+                options: {
+                    A: "Change to `tool_choice: {\"type\": \"tool\", \"name\": \"extract\"}` to force the specific tool every time.",
+                    B: "Change to `tool_choice: \"any\"` to guarantee a tool is always called.",
+                    C: "Add an instruction to the system prompt: \"Always use the extraction tool, never respond with plain text.\"",
+                    D: "Add input validation that detects when no tool was called and re-sends the request."
+                },
+                correctAnswer: "B",
+                explanation: "`tool_choice: \"any\"` guarantees a tool is called while still letting Claude choose which one — appropriate when you have multiple tools and don't need to force a specific one. Option A is too restrictive if there are other valid tools the agent might legitimately need. Option C is a prompt instruction, which is probabilistic and is exactly what's already failing. Option D is a retry workaround that adds complexity and latency without addressing the root cause."
+            },
+            {
+                id: 9,
+                domain: "Domain 2: Tool Design & MCP",
+                domainClass: "domain-2",
+                question: "A validation error from your MCP tool returns `isRetryable: false`. The coordinator receives this error while processing a user request. What is the correct coordinator behavior?",
+                options: {
+                    A: "Retry the request once to confirm it's not a transient issue before giving up.",
+                    B: "Immediately escalate to a human without attempting any recovery.",
+                    C: "Log the error, skip this step, and continue the workflow with whatever data is available.",
+                    D: "Stop retrying this specific request, use whatever partial results exist, and either correct the input if possible or surface the error to the appropriate handler."
+                },
+                correctAnswer: "D",
+                explanation: "`isRetryable: false` means retrying with the same input will produce the same result — the problem is in the request itself, not the infrastructure. The correct response is to stop retrying and make a decision: if the coordinator can correct the input (fix a malformed field, supply a missing parameter), it should do so and retry with the corrected input. If it can't, it should surface the error with context. Option A wastes a call that will definitely fail. Option B is too aggressive — escalation is for cases where no progress is possible, and here a different response (fixing the input) might be possible. Option C silently drops the error, which prevents recovery."
+            },
+            {
+                id: 10,
+                domain: "Domain 3: Claude Code Configuration",
+                domainClass: "domain-3",
+                question: "A developer on your team creates a highly detailed CLAUDE.md in the project root covering coding standards, testing conventions, deployment procedures, database migration rules, security guidelines, and API design patterns — 800 lines total. Team members report that Claude's responses are slower and sometimes ignore specific instructions. What is the most likely cause and best fix?",
+                options: {
+                    A: "CLAUDE.md files have a hard 500-line limit. Fix: split into two separate CLAUDE.md files.",
+                    B: "Claude loads the entire CLAUDE.md into every session, consuming significant context. Many rules are irrelevant to most tasks. Fix: move context-specific rules to `.claude/rules/` path-specific files and directory-level CLAUDE.md files, keeping the root CLAUDE.md lean.",
+                    C: "The instructions conflict with each other. Fix: run a consistency audit and remove duplicate rules.",
+                    D: "Large CLAUDE.md files cause Claude to enter a degraded performance mode. Fix: split the file across multiple projects."
+                },
+                correctAnswer: "B",
+                explanation: "CLAUDE.md is injected into every session regardless of what you're working on. An 800-line file means database migration rules load when you're writing tests, and API design patterns load when you're fixing a UI bug. This wastes context window space and pushes active working context into the fuzzy middle zone. The fix is path-specific rules (`.claude/rules/`) for file-type concerns and directory-level CLAUDE.md files for folder-specific concerns, leaving only truly universal standards in the root CLAUDE.md. There is no hard line limit (Option A). Option C addresses a different problem. Option D doesn't make sense."
+            },
+            {
+                id: 11,
+                domain: "Domain 3: Claude Code Configuration",
+                domainClass: "domain-3",
+                question: "You want to create a skill that researches competitor pricing by browsing multiple websites, comparing data across sources, and producing a structured report. The skill involves 15–20 tool calls and returns verbose intermediate output before synthesizing a final answer. Which configuration is most appropriate?",
+                options: {
+                    A: "No special configuration — skills load their instructions into the main context, which is fine for any task length.",
+                    B: "Add `context: fork` to the skill frontmatter so the research work runs in an isolated context and only the final report returns to the main conversation.",
+                    C: "Add `allowed-tools: WebFetch, WebSearch` and set `model: opus` for better reasoning.",
+                    D: "Break this into a slash command instead — skills are only appropriate for short tasks."
+                },
+                correctAnswer: "B",
+                explanation: "A task with 15–20 tool calls and verbose intermediate output is exactly what `context: fork` is designed for. Without it, every intermediate step — every web fetch result, every partial comparison, every discarded hypothesis — accumulates in the main context window. With `context: fork`, all that work runs in isolation and only the final structured report comes back. Option C addresses tool access and model choice, which are valid considerations, but doesn't solve the context pollution problem. Option A is wrong for this use case — the volume of intermediate work makes isolation important. Option D is incorrect — skills are appropriate for complex tasks; that's part of their purpose."
+            },
+            {
+                id: 12,
+                domain: "Domain 3: Claude Code Configuration",
+                domainClass: "domain-3",
+                question: "Your team uses Claude Code in a GitHub Actions CI/CD pipeline. The pipeline occasionally hangs indefinitely on certain PRs. No errors are logged. What is the most likely cause?",
+                options: {
+                    A: "The Claude API is rate-limiting the requests.",
+                    B: "The `-p` / `--print` flag is missing — Claude is waiting for interactive input that never comes.",
+                    C: "The `--output-format json` flag is producing malformed output that stalls the parser.",
+                    D: "Claude Code requires a GUI environment and doesn't work in headless CI contexts."
+                },
+                correctAnswer: "B",
+                explanation: "Without the `-p` flag, Claude Code runs in interactive mode and may pause to ask for confirmation, clarification, or approval before proceeding. In a CI environment there is no human to respond, so the process hangs indefinitely waiting for input that never arrives. This is the most common CI/CD integration mistake. Option A would produce errors, not silent hangs. Option C would cause parsing failures, not hangs. Option D is false — Claude Code is specifically designed for CI/CD use with the `-p` flag."
+            },
+            {
+                id: 13,
+                domain: "Domain 3: Claude Code Configuration",
+                domainClass: "domain-3",
+                question: "A developer wants Claude to always run `npm run type-check` after editing any TypeScript file. They add this instruction to CLAUDE.md: \"After editing TypeScript files, always run npm run type-check.\" During testing, Claude runs the check about 70% of the time. What is the correct solution?",
+                options: {
+                    A: "Move the instruction to a path-specific rule file targeting `**/*.ts` files for better context loading.",
+                    B: "Add a post-tool-use hook that automatically runs `npm run type-check` whenever a TypeScript file is edited.",
+                    C: "Rephrase the instruction with stronger language in CLAUDE.md.",
+                    D: "Create a slash command `/type-check` to run manually after edits."
+                },
+                correctAnswer: "B",
+                explanation: "A 70% compliance rate reveals this is a probabilistic prompt instruction. The requirement — run type-check after every TypeScript edit — is an automated side effect that needs to happen deterministically, not based on Claude's judgment. A post-tool-use hook fires automatically every time a matching edit tool is called, with no dependence on Claude deciding to follow an instruction. Option A improves context relevance but is still a prompt instruction and still probabilistic. Option C is the same problem with louder wording. Option D requires manual invocation and defeats the automation goal."
+            },
+            {
+                id: 14,
+                domain: "Domain 4: Prompt Engineering & Structured Output",
+                domainClass: "domain-4",
+                question: "You are extracting invoice data using a forced tool call with a strict JSON schema. The schema has a required field `payment_method` defined as an enum: `[\"credit_card\", \"bank_transfer\", \"check\", \"cash\"]`. On some invoices, payment was made via cryptocurrency. What happens, and what is the correct schema fix?",
+                options: {
+                    A: "Claude returns `null` for the field — required fields can be skipped if no enum value fits. Fix: no change needed.",
+                    B: "Claude is forced to hallucinate the closest enum match, likely returning \"bank_transfer\" or similar. Fix: add \"other\" to the enum and a separate nullable `payment_method_detail` string field.",
+                    C: "The tool call fails with a schema validation error. Fix: add cryptocurrency as an explicit enum value.",
+                    D: "Claude returns the literal string \"cryptocurrency\" even though it's not in the enum. Fix: update your validation logic to handle unexpected values."
+                },
+                correctAnswer: "B",
+                explanation: "A required enum field with no matching value creates pressure to hallucinate the closest acceptable option. Claude cannot return a value outside the enum for a forced tool call, so it picks the least-wrong option — silently introducing incorrect data. The correct fix is the `enum` + \"other\" + detail string pattern: add \"other\" as a valid enum value and a separate nullable `payment_method_detail` field where Claude can describe what it actually found. This captures the real data without forcing a false match or failing the extraction entirely."
+            },
+            {
+                id: 15,
+                domain: "Domain 4: Prompt Engineering & Structured Output",
+                domainClass: "domain-4",
+                question: "A document extraction pipeline processes loan applications. For a batch of 500 documents, you receive 500 successful responses with `employment_status` populated. However, spot-checking reveals that 30 of those documents were hand-written notes with no employment information at all — yet Claude returned values like \"employed\" for them. What caused this and how do you fix it?",
+                options: {
+                    A: "Claude misread the handwriting. Fix: use a higher-quality OCR preprocessing step before extraction.",
+                    B: "The `employment_status` field is marked as required in the schema, so Claude hallucinated values to satisfy it. Fix: make the field optional/nullable.",
+                    C: "The batch API processed those 30 documents incorrectly. Fix: resubmit them individually using the synchronous API.",
+                    D: "The few-shot examples didn't include handwritten document examples. Fix: add handwritten examples to the prompt."
+                },
+                correctAnswer: "B",
+                explanation: "When a field is required in the schema and the source document doesn't contain the information, Claude is pressured to invent a value rather than fail the extraction. Making `employment_status` optional/nullable allows Claude to return `null` or omit the field when the information isn't present — which is the correct behavior. This is precisely the nullable fields design principle. Option A assumes an OCR issue, but the problem is Claude returning confident values, not misreading. Option C is incorrect — the batch API processes documents the same way as the synchronous API. Option D might help with format consistency but doesn't address hallucination of absent data."
+            },
+            {
+                id: 16,
+                domain: "Domain 4: Prompt Engineering & Structured Output",
+                domainClass: "domain-4",
+                question: "Your team runs nightly document processing using the Message Batches API. A new requirement arrives: before each document is processed, the agent must call a `fetch_metadata` tool, use the result to determine the correct processing template, then call a `process_document` tool with that template. Can this workflow use the Message Batches API?",
+                options: {
+                    A: "Yes — the Batches API supports any number of tool calls within a single request.",
+                    B: "No — the Batches API does not support multi-turn tool calling. Each request must be self-contained. This workflow requires two sequential tool calls where the second depends on the first.",
+                    C: "Yes — but only if both tool calls are included in the initial request as parallel calls.",
+                    D: "No — the Batches API only supports text generation, not tool use of any kind."
+                },
+                correctAnswer: "B",
+                explanation: "The workflow requires multi-turn tool calling: call `fetch_metadata`, receive its result, use that result to determine the template, then call `process_document` with the template. This is inherently sequential and depends on intermediate results. The Batches API processes each request as a single, self-contained exchange with no mechanism to pause, receive a tool result, and continue. Option A is false — multi-turn is specifically unsupported. Option C describes parallel tool calls in a single response, which is different from this sequential dependency pattern and also doesn't describe how the Batches API works. Option D is false — tool use in a single turn is supported."
+            },
+            {
+                id: 17,
+                domain: "Domain 4: Prompt Engineering & Structured Output",
+                domainClass: "domain-4",
+                question: "An automated code review agent is generating findings on every PR. Developers are dismissing 60% of findings as false positives and have started ignoring the tool's output entirely. You add the instruction \"only flag high-confidence issues\" to the system prompt. After two weeks, the false positive rate drops to 55%. What should you do instead?",
+                options: {
+                    A: "Accept the improvement — a 5% reduction is meaningful progress toward the goal.",
+                    B: "Increase the specificity of the false positive categories: identify which finding categories have the highest false positive rates, temporarily disable those categories, and rewrite their detection criteria with precise categorical definitions.",
+                    C: "Reduce the model temperature to make outputs more deterministic and conservative.",
+                    D: "Switch to a larger model which will have better judgment about what constitutes a genuine issue."
+                },
+                correctAnswer: "B",
+                explanation: "\"Only flag high-confidence issues\" is a vague instruction that doesn't give Claude a principled way to distinguish real issues from false positives — it just shifts the threshold unpredictably, producing a marginal improvement. The correct approach is categorical: identify which specific types of findings are generating false positives, disable those categories temporarily to stop eroding trust, then rewrite their detection criteria with precise definitions (e.g., \"flag only when X directly contradicts Y\" rather than \"flag when X seems inconsistent\"). Option A accepts a failed fix. Option C addresses randomness, not false positive categorization. Option D assumes the problem is reasoning capability, not prompt specificity."
+            },
+            {
+                id: 18,
+                domain: "Domain 5: Context Management & Reliability",
+                domainClass: "domain-5",
+                question: "A multi-agent research pipeline runs successfully for simple queries. On complex queries requiring synthesis across 8 subagents, the coordinator's final synthesis frequently omits findings from subagents 3 and 4, even though those subagents return complete results. What is the most likely cause?",
+                options: {
+                    A: "Subagents 3 and 4 are returning results in a different format than the other subagents.",
+                    B: "The coordinator's context window is becoming congested, and the results from subagents 3 and 4 — arriving mid-sequence — are falling into the \"lost in the middle\" zone during synthesis.",
+                    C: "Subagents 3 and 4 are hitting rate limits and returning partial results.",
+                    D: "The coordinator is timing out before subagents 3 and 4 complete."
+                },
+                correctAnswer: "B",
+                explanation: "When 8 subagents return results sequentially, the coordinator accumulates them all in its context before synthesizing. Results arriving in the middle of that accumulation — subagents 3 and 4 in an 8-subagent sequence — land in the zone where attention is weakest. The fix is to place key finding summaries at the beginning of the synthesis prompt, not in the order they arrived. Option A would cause format errors, not silent omission. Option C would produce incomplete or error results that the coordinator would flag. Option D would cause visible timeout failures, not selective omission."
+            },
+            {
+                id: 19,
+                domain: "Domain 5: Context Management & Reliability",
+                domainClass: "domain-5",
+                question: "A customer contacts a support agent and says: \"I already know my account is fine — I just want to be transferred to billing.\" The agent responds by verifying the account, explaining there are no issues, and asking if the customer still wants to be transferred. The customer repeats the request. What went wrong?",
+                options: {
+                    A: "The agent correctly verified the account before escalating — this is the right procedure.",
+                    B: "The agent violated the escalation rule: an explicit request for transfer must be honored immediately, without investigation first.",
+                    C: "The agent should have asked for a reason before transferring to billing.",
+                    D: "The agent escalated too slowly — it should have transferred on the first message without any response."
+                },
+                correctAnswer: "B",
+                explanation: "An explicit request to be transferred to another agent or human must be honored immediately. \"I want to be transferred to billing\" is unambiguous. Performing account verification before honoring the request treats the customer's explicit preference as something to be investigated and potentially overridden. The agent's instinct to \"confirm everything is okay first\" is exactly the anti-pattern the exam guide flags. Option A is wrong — the procedure described violates the escalation rule. Option C would be appropriate before a routine transfer but not when the customer has already stated a clear intent. Option D misreads the rule — the agent should respond but immediately confirm and execute the transfer."
+            },
+            {
+                id: 20,
+                domain: "Domain 5: Context Management & Reliability",
+                domainClass: "domain-5",
+                question: "Your document synthesis pipeline achieves 94% accuracy overall, 96% on digital documents, and 71% on scanned paper documents. A stakeholder reviews the 94% figure and approves reducing human review from 30% of documents to 10% of documents. What is the risk and what should you recommend?",
+                options: {
+                    A: "The risk is minimal — 94% is well above the industry standard. Approve the reduction.",
+                    B: "The aggregate metric hides the 71% accuracy on scanned paper documents. Reducing overall review to 10% will likely mean many scanned paper documents get through without review at the accuracy level they require. Recommend segmented review rates: lower review for digital documents, maintain or increase review for scanned paper documents.",
+                    C: "The risk is that accuracy will decrease as human review decreases — models perform worse when they know they're less monitored. Maintain current review rates.",
+                    D: "The 71% figure is an outlier and should be excluded from the analysis before making the decision."
+                },
+                correctAnswer: "B",
+                explanation: "This is the aggregate accuracy trap in a practical form. The 94% aggregate obscures that scanned paper documents — which may constitute a significant portion of the volume — are only processed correctly 71% of the time. A blanket reduction to 10% review applies uniformly, meaning scanned paper documents would receive far less oversight despite their much higher error rate. The correct recommendation is segmented review rates calibrated to actual performance by document type. Option A ignores the segment-level failure. Option C describes a behavioral property that isn't how models work. Option D is data manipulation."
+            },
+            {
+                id: 21,
+                domain: "Domain 5: Context Management & Reliability",
+                domainClass: "domain-5",
+                question: "A long-running customer support agent is handling a complex billing dispute. Midway through the conversation, the agent summarizes the history using `/compact` and continues. After `/compact`, the agent's behavior changes — it starts making incorrect assumptions about the disputed amount and the customer's account tier. What most likely caused this?",
+                options: {
+                    A: "`/compact` has a bug that corrupts tool call history.",
+                    B: "`/compact` summarized the conversation but lost precise numerical values — the disputed amount and account tier — which were buried in the middle of the conversation history before compaction.",
+                    C: "The customer's account data changed during the session.",
+                    D: "`/compact` reset the agent's tool permissions, causing it to use fallback assumptions."
+                },
+                correctAnswer: "B",
+                explanation: "`/compact` reduces context by summarizing conversation history, but summarization is lossy for precise values — numbers, specific dollar amounts, account identifiers, and tier designations are exactly the kind of detail that gets generalized or dropped. This is the progressive summarization risk applied to the `/compact` command specifically. The fix is to extract critical transactional facts into a persistent case facts block before compacting, so they survive the summarization. Option A attributes a deterministic behavior to a bug. Option C is a coincidence, not a structural cause. Option D is false — `/compact` doesn't affect tool permissions."
+            },
+            {
+                id: 22,
+                domain: "Domain 5: Context Management & Reliability",
+                domainClass: "domain-5",
+                question: "A multi-source research agent synthesizes a report on a company's market position. Source A (published January) states the company holds 23% market share. Source B (published September of the same year) states the company holds 18% market share. The agent reports \"conflicting data: market share is either 23% or 18%.\" Is this the correct handling?",
+                options: {
+                    A: "No — the agent should have picked the more recent figure (18%) as it supersedes the earlier one.",
+                    B: "No — the agent should have averaged the two figures and reported approximately 20.5%.",
+                    C: "It depends — if the agent included the publication dates for both sources, annotating the discrepancy is correct and the reader can assess whether the difference reflects temporal change or a genuine conflict. If publication dates were omitted, the annotation is incomplete.",
+                    D: "Yes — annotating the conflict with both values is always the correct approach regardless of whether dates are included."
+                },
+                correctAnswer: "C",
+                explanation: "The core issue is whether the discrepancy is a genuine conflict (two sources disagree about the same point in time) or a temporal difference (market share legitimately changed between January and September). Without publication dates, the reader cannot make this determination. With dates, the annotation is complete — the reader can see that nine months separate the two reports and assess accordingly. Option A arbitrarily resolves the ambiguity by recency without surfacing the conflict. Option B introduces fabricated data. Option D is close but misses the critical nuance that dates must accompany the annotation to make it meaningful."
+            },
+            {
+                id: 23,
+                domain: "Domain 5: Context Management & Reliability",
+                domainClass: "domain-5",
+                question: "A subagent tasked with searching a document repository returns the following to its coordinator: `{\"status\": \"complete\", \"results\": []}`. The coordinator proceeds to synthesize a report that states \"no relevant documents were found on this topic.\" Later, investigation reveals the subagent's authentication token had expired mid-task, causing it to silently receive empty responses from the API. What went wrong and what should the subagent have done?",
+                options: {
+                    A: "The subagent behaved correctly — it returned a complete status with empty results, which is accurate.",
+                    B: "The subagent committed a silent suppression error. An authentication failure is a permission error, not a valid empty result. It should have returned `isError: true` with `errorCategory: \"permission\"`, `isRetryable: false`, and a description of the auth failure so the coordinator could take appropriate action.",
+                    C: "The subagent should have retried the authentication automatically before returning any result.",
+                    D: "The coordinator should have validated the results before trusting them — this is a coordinator design flaw, not a subagent flaw."
+                },
+                correctAnswer: "B",
+                explanation: "An expired authentication token is a permission error — the query didn't execute, it silently failed. Returning `{\"status\": \"complete\", \"results\": []}` is the definition of silent suppression: disguising a failure as a success. The coordinator had no way to distinguish this from a legitimate empty search result and made a factually wrong conclusion as a result. The correct behavior is structured error propagation with `isError: true` and the appropriate error category. Option A validates incorrect behavior. Option C — automatic auth retry — might be appropriate for transient failures but an expired token is a permission error requiring credential refresh, not a retry. Option D shifts blame to the coordinator, but the subagent is responsible for honest error reporting."
+            }
+        ];
+
+        // Quiz state
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let score = 0;
+        let isAnswered = false;
+
+        // DOM elements
+        const domainBadge = document.getElementById('domain-badge');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options');
+        const feedbackElement = document.getElementById('feedback');
+        const submitBtn = document.getElementById('submit-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressText = document.getElementById('progress-text');
+        const scoreText = document.getElementById('score-text');
+        const progressBar = document.getElementById('progress-bar');
+        const quizContent = document.getElementById('quiz-content');
+        const resultsContent = document.getElementById('results-content');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Initialize quiz
+        function init() {
+            renderQuestion();
+            setupEventListeners();
+        }
+
+        // Render current question
+        function renderQuestion() {
+            const question = questions[currentQuestionIndex];
+
+            // Update domain badge
+            domainBadge.textContent = question.domain;
+            domainBadge.className = `domain-badge ${question.domainClass}`;
+
+            // Update question text
+            questionText.textContent = question.question;
+
+            // Update options
+            optionsContainer.innerHTML = '';
+            Object.keys(question.options).forEach((key, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <input type="radio" name="answer" id="option-${key}" value="${key}">
+                    <label for="option-${key}"><strong>${key}.</strong> ${question.options[key]}</label>
+                `;
+
+                // Add click handler for the entire div
+                optionDiv.addEventListener('click', () => {
+                    if (!isAnswered) {
+                        document.getElementById(`option-${key}`).checked = true;
+                        updateSelectedOption();
+                    }
+                });
+
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Update progress
+            progressText.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            scoreText.textContent = `Score: ${score}/${currentQuestionIndex}`;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+
+            // Reset UI state
+            feedbackElement.classList.remove('show', 'correct', 'incorrect');
+            submitBtn.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+            submitBtn.disabled = true;
+            isAnswered = false;
+        }
+
+        // Update selected option styling
+        function updateSelectedOption() {
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            const selected = document.querySelector('input[name="answer"]:checked');
+            if (selected) {
+                selected.closest('.option').classList.add('selected');
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Submit answer
+        function submitAnswer() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            if (!selected || isAnswered) return;
+
+            const userAnswer = selected.value;
+            const question = questions[currentQuestionIndex];
+            const isCorrect = userAnswer === question.correctAnswer;
+
+            // Store answer
+            userAnswers.push({
+                questionId: question.id,
+                userAnswer: userAnswer,
+                correctAnswer: question.correctAnswer,
+                isCorrect: isCorrect
+            });
+
+            // Update score
+            if (isCorrect) {
+                score++;
+            }
+
+            // Mark as answered
+            isAnswered = true;
+
+            // Update UI
+            showFeedback(isCorrect, userAnswer, question);
+
+            // Update score display
+            scoreText.textContent = `Score: ${score}/${currentQuestionIndex + 1}`;
+        }
+
+        // Show feedback
+        function showFeedback(isCorrect, userAnswer, question) {
+            // Disable all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.add('disabled');
+                const input = opt.querySelector('input');
+                input.disabled = true;
+            });
+
+            // Highlight correct/incorrect
+            const userOption = document.querySelector(`#option-${userAnswer}`).closest('.option');
+            const correctOption = document.querySelector(`#option-${question.correctAnswer}`).closest('.option');
+
+            if (isCorrect) {
+                userOption.classList.add('correct');
+            } else {
+                userOption.classList.add('incorrect');
+                correctOption.classList.add('correct');
+            }
+
+            // Show feedback message
+            feedbackElement.className = `feedback show ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedbackElement.innerHTML = `
+                <div class="feedback-header ${isCorrect ? 'correct' : 'incorrect'}">
+                    <span class="feedback-icon">${isCorrect ? '✅' : '❌'}</span>
+                    <span>${isCorrect ? 'Correct!' : 'Incorrect'}</span>
+                </div>
+                ${!isCorrect ? `<div class="feedback-details">Your answer: <strong>${userAnswer}</strong> | Correct answer: <strong>${question.correctAnswer}</strong></div>` : ''}
+                <div class="feedback-explanation">${question.explanation}</div>
+            `;
+
+            // Show next button
+            submitBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show results
+        function showResults() {
+            quizContent.classList.add('hidden');
+            resultsContent.classList.remove('hidden');
+
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = `${score}/${questions.length}`;
+            document.getElementById('final-percentage').textContent = `${percentage}%`;
+
+            // Calculate domain scores
+            const domainScores = {};
+            questions.forEach(q => {
+                if (!domainScores[q.domain]) {
+                    domainScores[q.domain] = { correct: 0, total: 0 };
+                }
+                domainScores[q.domain].total++;
+            });
+
+            userAnswers.forEach(answer => {
+                const question = questions.find(q => q.id === answer.questionId);
+                if (answer.isCorrect) {
+                    domainScores[question.domain].correct++;
+                }
+            });
+
+            // Render domain breakdown
+            const breakdownHTML = Object.keys(domainScores).map(domain => {
+                const { correct, total } = domainScores[domain];
+                const domainPercentage = Math.round((correct / total) * 100);
+                let scoreClass = 'score-good';
+                if (domainPercentage < 60) scoreClass = 'score-poor';
+                else if (domainPercentage < 80) scoreClass = 'score-medium';
+
+                return `
+                    <div class="domain-result">
+                        <span class="domain-name">${domain}</span>
+                        <span class="domain-score ${scoreClass}">${correct}/${total} (${domainPercentage}%)</span>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('domain-breakdown').innerHTML = breakdownHTML;
+        }
+
+        // Restart quiz
+        function restart() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            score = 0;
+            isAnswered = false;
+
+            resultsContent.classList.add('hidden');
+            quizContent.classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Radio button changes
+            optionsContainer.addEventListener('change', updateSelectedOption);
+
+            // Submit button
+            submitBtn.addEventListener('click', submitAnswer);
+
+            // Next button
+            nextBtn.addEventListener('click', nextQuestion);
+
+            // Restart button
+            restartBtn.addEventListener('click', restart);
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Number keys 1-4 for selecting options
+                if (['1', '2', '3', '4'].includes(e.key) && !isAnswered) {
+                    const keys = ['A', 'B', 'C', 'D'];
+                    const optionKey = keys[parseInt(e.key) - 1];
+                    const option = document.getElementById(`option-${optionKey}`);
+                    if (option) {
+                        option.checked = true;
+                        updateSelectedOption();
+                    }
+                }
+
+                // Enter to submit
+                if (e.key === 'Enter' && !submitBtn.classList.contains('hidden') && !submitBtn.disabled) {
+                    submitAnswer();
+                }
+
+                // Space to next question
+                if (e.key === ' ' && !nextBtn.classList.contains('hidden')) {
+                    e.preventDefault();
+                    nextQuestion();
+                }
+            });
+        }
+
+        // Start the quiz
+        init();
+    </script>
+</body>
+</html>
