@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "domain": "Domain 3: Claude Code Configuration",
+    "domainClass": "domain-3",
+    "question": "Your team has standardized on using snake_case for all Python function names. You add this rule to `~/.claude/CLAUDE.md` and verify it works locally. However, new team members report that Claude isn't following the naming convention. What's the root cause?",
+    "options": {
+      "A": "User-level CLAUDE.md files are not shared via version control; the rule needs to be in project-level CLAUDE.md",
+      "B": "The rule needs to be in `.claude/rules/python-style.md` with a `paths: ['**/*.py']` frontmatter instead",
+      "C": "New team members need to run `/memory` command to load the naming convention rules",
+      "D": "The rule should be in a skill file with `context: fork` to ensure proper isolation"
+    },
+    "correctAnswer": "A",
+    "explanation": "User-level CLAUDE.md (`~/.claude/CLAUDE.md`) is stored in the user's home directory and is NOT shared via version control. Team-wide standards must be placed in project-level CLAUDE.md (either `<project>/.claude/CLAUDE.md` or `<project>/CLAUDE.md`) which is committed to the repository. Option B (path-specific rules) is a valid organization pattern but doesn't solve the sharing problem — if it's in `.claude/rules/` it's still project-level and would be shared. Option C (`/memory`) is for verifying loaded memory files, not CLAUDE.md rules. Option D (`context: fork`) is for skill isolation, not for sharing configuration."
+  },
+  {
+    "id": 2,
+    "domain": "Domain 3: Claude Code Configuration",
+    "domainClass": "domain-3",
+    "question": "Your monorepo has 3 teams with conflicting preferences: API team wants verbose docstrings, Frontend wants minimal comments, and Infrastructure wants Terraform-specific formatting rules. You need to enforce team-specific rules only when editing their files. Which approach provides the most maintainable solution?",
+    "options": {
+      "A": "Create directory-level CLAUDE.md files: `api/CLAUDE.md`, `frontend/CLAUDE.md`, and `terraform/CLAUDE.md`",
+      "B": "Create path-specific rule files in `.claude/rules/` with YAML frontmatter targeting glob patterns like `api/**/*`, `frontend/**/*`, and `terraform/**/*`",
+      "C": "Use a single CLAUDE.md with conditional logic: 'If editing API files, use verbose docstrings; if editing frontend, use minimal comments'",
+      "D": "Create separate skills for each team (`/api-style`, `/frontend-style`, `/infra-style`) and have developers invoke them manually"
+    },
+    "correctAnswer": "B",
+    "explanation": "Path-specific rules in `.claude/rules/` with YAML frontmatter provide the best solution for scattered file types across a monorepo. The frontmatter lets you target files by glob pattern (e.g., `paths: ['api/**/*', '**/*api*.ts']`), and rules automatically apply when editing matching files. This reduces irrelevant context and token usage compared to always loading all rules. Option A (directory-level CLAUDE.md) only works if each team's files are strictly contained in their directory, but test files, configs, and docs are often scattered. Option C (conditional logic in a single CLAUDE.md) loads all rules always, wasting tokens and creating conflicts. Option D (manual skill invocation) requires developers to remember to invoke the right skill and doesn't enforce automatically."
+  },
+  {
+    "id": 3,
+    "domain": "Domain 3: Claude Code Configuration",
+    "domainClass": "domain-3",
+    "question": "You've created a diagnostic skill at `.claude/skills/deep-analysis/` that performs extensive codebase exploration with verbose output. Users report that after running `/deep-analysis`, their main conversation becomes cluttered with low-level file reads and grep results. What's the correct fix?",
+    "options": {
+      "A": "Move the skill to `~/.claude/skills/deep-analysis/` so it runs in the user's personal context",
+      "B": "Add `context: fork` to the skill's SKILL.md frontmatter to run it in an isolated sub-agent",
+      "C": "Use the `Explore` subagent instead of a custom skill for verbose discovery tasks",
+      "D": "Add `allowed-tools: [Read, Grep]` to the skill frontmatter to limit which tools it can use"
+    },
+    "correctAnswer": "B",
+    "explanation": "`context: fork` in the SKILL.md frontmatter runs the skill in an isolated sub-agent, preventing its verbose output from polluting the main conversation. The skill can explore freely, and only its final summary is returned to the main conversation. Option A (moving to personal skills) changes the sharing scope but doesn't address context pollution. Option C (using `Explore` subagent) is a valid alternative approach but doesn't leverage the custom diagnostic logic you've built into the skill. Option D (restricting allowed-tools) limits what the skill can do but doesn't prevent its output from cluttering the main conversation — tool results still appear in the conversation history."
+  },
+  {
+    "id": 4,
+    "domain": "Domain 3: Claude Code Configuration",
+    "domainClass": "domain-3",
+    "question": "Your project has grown to include 8 different rule files (testing.md, api-conventions.md, deployment.md, security.md, performance.md, accessibility.md, localization.md, analytics.md). Loading all rules in every conversation is consuming excessive tokens. What's the most effective optimization strategy?",
+    "options": {
+      "A": "Use `@import` syntax in CLAUDE.md to conditionally load rule files based on the user's current task",
+      "B": "Convert the 8 rule files to path-specific rules with YAML frontmatter so they only load when editing matching files",
+      "C": "Move 6 of the rule files to separate skills that users invoke on-demand with slash commands",
+      "D": "Consolidate all 8 rule files into a single CLAUDE.md to reduce file I/O overhead"
+    },
+    "correctAnswer": "B",
+    "explanation": "Path-specific rules with YAML frontmatter (e.g., `paths: ['**/*.test.tsx']` for testing rules) automatically load only when editing matching files, dramatically reducing token usage while maintaining automatic enforcement. This is the intended use case for `.claude/rules/` with frontmatter. Option A (`@import`) doesn't provide automatic scoping — imports are static, not conditional based on file context. Option C (converting to skills) requires manual invocation and loses the 'always enforce when relevant' property of rules. Option D (consolidation) makes the problem worse by loading all rules always, increasing token consumption rather than reducing it."
+  },
+  {
+    "id": 5,
+    "domain": "Domain 3: Claude Code Configuration",
+    "domainClass": "domain-3",
+    "question": "You're debugging why Claude isn't following your Terraform formatting rules. You have: `<project>/CLAUDE.md` with general rules, `terraform/CLAUDE.md` with Terraform-specific rules, and `.claude/rules/terraform-style.md` with detailed formatting. When editing `terraform/modules/vpc/main.tf`, which instruction sources are loaded, and in what precedence order?",
+    "options": {
+      "A": "Only the closest CLAUDE.md to the file (terraform/CLAUDE.md) is loaded; rule files are ignored unless explicitly @imported",
+      "B": "All three sources are loaded: project CLAUDE.md is base context, directory-level CLAUDE.md applies when in that directory, and path-specific rules apply when glob patterns match",
+      "C": "Project CLAUDE.md and path-specific rules are loaded, but directory-level CLAUDE.md is ignored because path-specific rules take precedence",
+      "D": "User-level (~/.claude/CLAUDE.md) takes precedence, followed by project-level, then directory-level, then path-specific rules"
+    },
+    "correctAnswer": "B",
+    "explanation": "Claude Code loads instructions from multiple levels hierarchically: project-level CLAUDE.md provides base context that applies everywhere, directory-level CLAUDE.md (terraform/CLAUDE.md) applies when working in that directory tree, and path-specific rules in `.claude/rules/` apply when their glob patterns match the file being edited. All relevant sources are loaded together — they're additive, not mutually exclusive. Option A (only closest) is incorrect; the hierarchy is layered, not exclusive. Option C (directory-level ignored) is wrong; directory-level files do apply in their scope. Option D correctly mentions user-level but focuses on precedence rather than the key insight that all relevant sources load together. The main point is understanding that these are complementary layers, not alternatives."
+  }
+]
