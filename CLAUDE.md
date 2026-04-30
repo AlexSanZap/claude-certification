@@ -26,6 +26,16 @@ exam-readiness.md        ← Exam readiness tracker with domain coverage
 4. **Prompt Engineering & Structured Output (20%)** — explicit criteria, few-shot prompting, structured output via tool_use, validation
 5. **Context Management & Reliability (15%)** — preserving critical info, escalation patterns, error propagation, human review workflows
 
+## Practice quiz app
+
+The practice quiz app (`03-practice/quiz-app.html`) requires an HTTP server to work properly due to JavaScript module loading:
+
+```bash
+cd 03-practice && python -m http.server 8000
+```
+
+Then access at `http://localhost:8000/quiz-app.html`
+
 ## How to assist
 
 - **Treat questions as exam scenarios** — help reason through trade-offs, design decisions, and best practices

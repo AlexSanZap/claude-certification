@@ -1,0 +1,72 @@
+[
+  {
+    "id": "test-1",
+    "domain": "Domain 1: Agentic Architecture",
+    "domainClass": "domain-1",
+    "question": "What is the primary benefit of using hooks in the Agent SDK?",
+    "options": {
+      "A": "They make the agent run faster",
+      "B": "They enforce programmatic validation and control flow that cannot be bypassed by LLM reasoning",
+      "C": "They reduce token usage",
+      "D": "They improve prompt quality"
+    },
+    "correctAnswer": "B",
+    "explanation": "Hooks provide programmatic guardrails that execute outside of the LLM's reasoning loop, ensuring critical validations and business logic are always enforced regardless of model behavior."
+  },
+  {
+    "id": "test-2",
+    "domain": "Domain 2: Tool Design & MCP",
+    "domainClass": "domain-2",
+    "question": "When should you use tool_choice: 'auto' versus tool_choice: 'required'?",
+    "options": {
+      "A": "Always use 'required' to force tool usage",
+      "B": "Use 'auto' for conversational flows; use 'required' when you need a tool call in every turn",
+      "C": "They are functionally identical",
+      "D": "Use 'required' only for debugging"
+    },
+    "correctAnswer": "B",
+    "explanation": "tool_choice: 'auto' lets Claude decide whether to call a tool or respond directly. tool_choice: 'required' forces Claude to call a tool in that turn, useful for structured workflows where a tool call is mandatory."
+  },
+  {
+    "id": "test-3",
+    "domain": "Domain 3: Claude Code Configuration",
+    "domainClass": "domain-3",
+    "question": "What is the correct CLAUDE.md hierarchy?",
+    "options": {
+      "A": "Project-level only",
+      "B": "Global (~/.claude/CLAUDE.md) overrides project-level",
+      "C": "Global (~/.claude/CLAUDE.md) loaded first, then project-level, with project-level taking precedence for conflicts",
+      "D": "Only the first CLAUDE.md found is loaded"
+    },
+    "correctAnswer": "C",
+    "explanation": "Claude Code loads global CLAUDE.md first (user preferences), then project-level (repository-specific instructions). Project-level instructions take precedence when there are conflicts, allowing repo maintainers to set project-specific standards."
+  },
+  {
+    "id": "test-4",
+    "domain": "Domain 4: Prompt Engineering",
+    "domainClass": "domain-4",
+    "question": "How should you validate structured output from Claude?",
+    "options": {
+      "A": "Trust the model output without validation",
+      "B": "Use tool_use with a defined schema and validate the tool call parameters programmatically",
+      "C": "Ask Claude to validate its own output",
+      "D": "Only validate if the output looks wrong"
+    },
+    "correctAnswer": "B",
+    "explanation": "Best practice is to use tool_use (function calling) with a JSON schema for structured output. This provides built-in validation, and you should add programmatic validation of tool parameters to catch edge cases."
+  },
+  {
+    "id": "test-5",
+    "domain": "Domain 5: Context Management",
+    "domainClass": "domain-5",
+    "question": "When should an agent escalate to human review?",
+    "options": {
+      "A": "Never, agents should always try to complete tasks autonomously",
+      "B": "When uncertain, when risk is high, or when explicit approval is required by design",
+      "C": "Only when the agent encounters an error",
+      "D": "After every single action"
+    },
+    "correctAnswer": "B",
+    "explanation": "Agents should escalate when: (1) they're uncertain about the correct action, (2) the action has high risk or blast radius, or (3) the workflow design explicitly requires human approval (e.g., before destructive operations, financial transactions, or external communications)."
+  }
+]
