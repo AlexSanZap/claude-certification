@@ -82,7 +82,7 @@ convert_file() {
 EOF_HEADER
 
     # Add the set name on the same line
-    sed -i "s/Quiz - $/Quiz - $SET_NAME/" "$OUTPUT_FILE"
+    sed -i'' -e "s/Quiz - $/Quiz - $SET_NAME/" "$OUTPUT_FILE"
 
     # Add source file comment
     echo "// Generated from $(basename "$INPUT_FILE")" >> "$OUTPUT_FILE"
